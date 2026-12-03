@@ -43,6 +43,10 @@ def output_dir():
 def main():
     if not 1 <= len(RECIPE) <= MAX_CHARS:
         raise SystemExit(f"recipe is {len(RECIPE)} chars, outside 1-{MAX_CHARS}")
+    try:
+        RECIPE.encode("utf-8")
+    except UnicodeEncodeError as exc:
+        raise SystemExit(f"recipe is not valid UTF-8: {exc}")
     out = os.path.join(output_dir(), "entry.txt")
     with open(out, "w", encoding="utf-8") as f:
         f.write(RECIPE)
